@@ -1,17 +1,17 @@
 import { PhoneCall, Send } from 'lucide-react'
 
-import type { SocialIconName } from '@/data/portfolioData'
+import type { ContactIconName } from '@/data/portfolioData'
 import { cn } from '@/lib/utils'
 
 interface SocialIconProps {
-  name: SocialIconName
+  name: ContactIconName
   className?: string
 }
 
 /**
  * Compact brand glyphs for social links.
  * lucide-react no longer ships brand marks, so Facebook uses a tiny inline glyph
- * while Telegram / Viber reuse crisp stroke icons.
+ * while Telegram / Viber / phone reuse crisp stroke icons.
  */
 export function SocialIcon({ name, className }: SocialIconProps) {
   if (name === 'facebook') {

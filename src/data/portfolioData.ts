@@ -58,6 +58,21 @@ export interface PagePlaceholder {
   note: LocalizedText
 }
 
+/** Home hero supporting copy and direct CTA labels. */
+export interface HomeContent {
+  trustLabel: LocalizedText
+  missionLabel: LocalizedText
+  secondaryCta: { label: LocalizedText; to: string }
+  contactCta: { label: LocalizedText; to: string }
+}
+
+/** Closing call-to-action band on the Services page. */
+export interface ServicesPageContent {
+  outroTitle: LocalizedText
+  outroNote: LocalizedText
+  contactLabel: LocalizedText
+}
+
 export interface PortfolioData {
   brand: {
     /** Placeholder brand name — swap with the real name in Phase 3. */
@@ -92,12 +107,16 @@ export interface PortfolioData {
     intro: LocalizedText
   }
   trustStats: TrustStat[]
+  home: HomeContent
   stories: ServiceStory[]
+  servicesPage: ServicesPageContent
   contact: {
     portrait: string
     portraitAlt: LocalizedText
     heading: LocalizedText
     note: LocalizedText
+    channelsTitle: LocalizedText
+    availability: LocalizedText
     locationNote: LocalizedText
     channels: ContactChannel[]
   }
@@ -217,6 +236,25 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
+  home: {
+    trustLabel: {
+      en: 'Regular rounds, built on trust',
+      mm: 'ယုံကြည်မှုဖြင့် တည်ဆောက်ထားသော ပုံမှန်ခရီးစဉ်များ',
+    },
+    missionLabel: {
+      en: 'Mission Complete',
+      mm: 'Mission Complete',
+    },
+    secondaryCta: {
+      label: { en: 'Explore services', mm: 'ဝန်ဆောင်မှုများ ကြည့်ရန်' },
+      to: '/services',
+    },
+    contactCta: {
+      label: { en: 'Contact directly', mm: 'တိုက်ရိုက် ဆက်သွယ်ရန်' },
+      to: '/contact',
+    },
+  },
+
   stories: [
     {
       id: 'thailand-myanmar',
@@ -245,11 +283,11 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
-      id: 'packing-handover',
-      title: { en: 'Careful Packing & Handover', mm: 'ဂရုတစိုက် ထုပ်ပိုးခြင်းနှင့် လွှဲပြောင်းခြင်း' },
+      id: 'direct-handling',
+      title: { en: 'Direct Personal Handling', mm: 'ကိုယ်တိုင်တိုက်ရိုက် ကိုင်တွယ်ပေးမှု' },
       speech: {
-        en: 'Small, personal loads only. Each parcel is checked, packed and tracked until it reaches the right hands.',
-        mm: 'ပမာဏနည်းသော ကိုယ်ပိုင်ပစ္စည်းများကိုသာ သယ်ဆောင်ပြီး ပစ္စည်းတိုင်းကို စစ်ဆေး၊ ထုပ်ပိုးကာ လက်ခံသူထံ ရောက်သည်အထိ ခြေရာခံပေးပါသည်။',
+        en: 'Small, personal loads only. Every parcel is collected, checked, packed and carried by hand — never passed to a third party.',
+        mm: 'ပမာဏနည်းသော ကိုယ်ပိုင်ပစ္စည်းများကိုသာ လက်ခံပြီး ပစ္စည်းတိုင်းကို ကိုယ်တိုင်လက်ခံ၊ စစ်ဆေး၊ ထုပ်ပိုးကာ ကိုယ်တိုင်သယ်ဆောင်ပါသည်။ အခြားသူထံ လွှဲပြောင်းမပေးပါ။',
       },
       image: PHOTOS.packing,
       imageAlt: {
@@ -258,11 +296,11 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
-      id: 'mission-complete',
-      title: { en: 'Mission Complete', mm: 'Mission Complete' },
+      id: 'safe-delivery',
+      title: { en: 'Safe Delivery', mm: 'ဘေးကင်းစွာ ပို့ဆောင်ပေးမှု' },
       speech: {
-        en: 'Safe arrival, confirmed handover, and a quiet message to close the loop. That is every trip’s finish line.',
-        mm: 'ဘေးကင်းစွာ ရောက်ရှိပြီး လွှဲပြောင်းပေးအပ်မှု အတည်ပြုပြီးနောက် အေးဆေးစွာ အကြောင်းပြန်ပို့ပေးပါသည်။ ဒါသည် ခရီးတိုင်း၏ အဆုံးသတ်မျဉ်းဖြစ်ပါသည်။',
+        en: 'Safe arrival, a confirmed handover in the right hands, and a quiet message to close the loop — Mission Complete.',
+        mm: 'ဘေးကင်းစွာ ရောက်ရှိပြီး လက်ခံသူထံ လွှဲပြောင်းပေးအပ်မှု အတည်ပြုပြီးနောက် အေးဆေးစွာ အကြောင်းပြန်ပို့ပါသည် — Mission Complete ဖြစ်ပါသည်။',
       },
       image: PHOTOS.airport,
       imageAlt: {
@@ -271,6 +309,21 @@ export const portfolioData: PortfolioData = {
       },
     },
   ],
+
+  servicesPage: {
+    outroTitle: {
+      en: 'Ready when you are.',
+      mm: 'အဆင်သင့်ရှိသည့်အခါ ဆက်သွယ်ပါ။',
+    },
+    outroNote: {
+      en: 'Tell me what you need to send and when — I’ll confirm the next available round and handle the rest personally.',
+      mm: 'ပို့ဆောင်လိုသည့်အရာနှင့် အချိန်ကို ပြောပြပါ — လာမည့်အကောင်းဆုံးခရီးစဉ်ကို အတည်ပြုပြီး ကျန်သည်များကို ကိုယ်တိုင်ကိုင်တွယ်ပေးပါမည်။',
+    },
+    contactLabel: {
+      en: 'Contact directly',
+      mm: 'တိုက်ရိုက် ဆက်သွယ်ရန်',
+    },
+  },
 
   contact: {
     portrait: PHOTOS.portrait,
@@ -285,6 +338,14 @@ export const portfolioData: PortfolioData = {
     note: {
       en: 'For direct inquiries, availability on upcoming rounds and discreet handling — send a message anytime.',
       mm: 'တိုက်ရိုက်စုံစမ်းမေးမြန်းလိုခြင်း၊ လာမည့်ခရီးစဉ်များ၏ အချိန်ဇယားနှင့် လုံခြုံဆိတ်ငြိမ်စွာ ကိုင်တွယ်ပေးမှုအတွက် အချိန်မရွေး မက်ဆေ့ချ် ပို့နိုင်ပါသည်။',
+    },
+    channelsTitle: {
+      en: 'Direct channels',
+      mm: 'တိုက်ရိုက် ဆက်သွယ်ရန် လမ်းကြောင်းများ',
+    },
+    availability: {
+      en: 'Available for upcoming rounds — usually replies within a few hours.',
+      mm: 'လာမည့်ခရီးစဉ်များအတွက် ရနိုင်ပါသည် — များသောအားဖြင့် နာရီအနည်းငယ်အတွင်း ပြန်ကြားပါသည်။',
     },
     locationNote: {
       en: 'Bangkok & Yangon • Dubai rounds every few weeks',
@@ -339,27 +400,27 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
-  /* Milestone 1 placeholder copy — full page content arrives in the next milestone. */
+  /* Page-level bilingual copy used by the real page layouts. */
   pages: {
     home: {
       title: { en: 'Home', mm: 'ပင်မစာမျက်နှာ' },
       note: {
-        en: 'Milestone 1 placeholder — the full hero headline, intro, trust badges and call-to-action buttons are coming in the next milestone.',
-        mm: 'ပထမအဆင့် နေရာလွတ်သာ ဖြစ်ပါသည် — ခေါင်းစဉ်၊ မိတ်ဆက်စာသား၊ ယုံကြည်မှုအချက်အလက်များနှင့် ဆက်သွယ်ရန်ခလုတ်များကို နောက်အဆင့်တွင် ထည့်သွင်းပါမည်။',
+        en: 'Discreet, smooth and zero-distraction — every hand-carry is handled personally from pickup to Mission Complete.',
+        mm: 'လုံခြုံဆိတ်ငြိမ်၊ ချောမွေ့ပြီး အာရုံမပျက်စေဘဲ — လက်ခံရယူသည့်အချိန်မှ Mission Complete အထိ ကိုယ်တိုင်ကိုင်တွယ်ပေးပါသည်။',
       },
     },
     services: {
       title: { en: 'Services & Photo Stories', mm: 'ဝန်ဆောင်မှုများနှင့် ခရီးမှတ်တမ်းပုံများ' },
       note: {
-        en: 'Milestone 1 placeholder — alternating speech-and-photo story rows with gentle scroll animations are coming in the next milestone.',
-        mm: 'ပထမအဆင့် နေရာလွတ်သာ ဖြစ်ပါသည် — စာသားနှင့် ဓာတ်ပုံတွဲထားသော ဇာတ်လမ်းတန်းများနှင့် ချောမွေ့သော scroll animation များကို နောက်အဆင့်တွင် ထည့်သွင်းပါမည်။',
+        en: 'Four honest ways I show up for every hand-carry — from the first pickup message to a confirmed, safe handover.',
+        mm: 'ပထမဆုံး လက်ခံရယူသည့် မက်ဆေ့ချ်မှ အတည်ပြုဘေးကင်းစွာ လွှဲပြောင်းပေးအပ်သည်အထိ — ကိုယ်တိုင်သယ်ဆောင်မှုတိုင်းအတွက် ရိုးသားသည့် နည်းလမ်းလေးရပ်။',
       },
     },
     contact: {
       title: { en: 'Contact', mm: 'ဆက်သွယ်ရန်' },
       note: {
-        en: 'Milestone 1 placeholder — the portrait card, bilingual intro and direct contact buttons are coming in the next milestone.',
-        mm: 'ပထမအဆင့် နေရာလွတ်သာ ဖြစ်ပါသည် — ပုံတူကတ်၊ နှစ်ဘာသာ မိတ်ဆက်စာသားနှင့် တိုက်ရိုက်ဆက်သွယ်ရန်ခလုတ်များကို နောက်အဆင့်တွင် ထည့်သွင်းပါမည်။',
+        en: 'For direct inquiries, availability on upcoming rounds and discreet handling — send a message anytime.',
+        mm: 'တိုက်ရိုက်စုံစမ်းမေးမြန်းလိုခြင်း၊ လာမည့်ခရီးစဉ်များ၏ အချိန်ဇယားနှင့် လုံခြုံဆိတ်ငြိမ်စွာ ကိုင်တွယ်ပေးမှုအတွက် အချိန်မရွေး မက်ဆေ့ချ် ပို့နိုင်ပါသည်။',
       },
     },
   },
