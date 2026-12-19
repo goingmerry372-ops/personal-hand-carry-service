@@ -1,0 +1,27 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# Environment variables
+.env
+.env.*
+
+# AI Agent & Planning docs
+AGENTS.md
+CLAUDE.md
+SPEC.md
+TODO.md
